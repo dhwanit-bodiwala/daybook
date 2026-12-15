@@ -1,0 +1,16 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: daybook-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+      - MSSQL_PID=Developer
+    ports:
+      - "${WIN_HOST_PORT}:1433"
+    volumes:
+      - daybook_sql_data:/var/opt/mssql
+      - ./data/raw:/var/opt/mssql/import:ro
+
+volumes:
+  daybook_sql_data:
