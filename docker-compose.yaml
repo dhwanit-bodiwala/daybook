@@ -11,6 +11,7 @@ services:
     volumes:
       - daybook_sql_data:/var/opt/mssql
       - ./data/raw:/var/opt/mssql/import:ro
+      - ./data/batches:/var/opt/mssql/batches:ro
 
 volumes:
   daybook_sql_data:
