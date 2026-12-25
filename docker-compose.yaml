@@ -13,5 +13,21 @@ services:
       - ./data/raw:/var/opt/mssql/import:ro
       - ./data/batches:/var/opt/mssql/batches:ro
 
+  api:
+    build: .
+    container_name: daybook-api
+    depends_on:
+      - sqlserver
+    environment:
+      - DB_HOST=sqlserver
+      - WIN_HOST_PORT=1433
+      - DB_NAME=${DB_NAME:-DaybookDB}
+      - DB_USER=${DB_USER:-sa}
+      - SA_PASSWORD=${SA_PASSWORD}
+      - ODBC_DRIVER=${ODBC_DRIVER:-ODBC Driver 18 for SQL Server}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
 volumes:
   daybook_sql_data:
